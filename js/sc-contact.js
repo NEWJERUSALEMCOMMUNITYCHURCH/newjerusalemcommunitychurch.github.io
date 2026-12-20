@@ -1,119 +1,60 @@
 
-<div class="sc-form-panel" id="message-form">
+document.addEventListener("DOMContentLoaded", () => {
+    const form = document.querySelector(
+        'form[name="njcc-contact-formsubmit"]'
+    );
 
-    <div class="sc-form-head">
-        <span class="sc-kicker">SEND A MESSAGE</span>
-        <h2>How can we <em>serve you?</em></h2>
-        <p>Complete the form below. Fields marked * are required.</p>
-    </div>
+    if (!form) return;
 
-    <form
-        class="sc-form"
-        name="njcc-contact-formsubmit"
-        method="POST"
-        action="https://formsubmit.co/bentumugabe9@gmail.com"
-    >
+    const button = form.querySelector('button[type="submit"]');
+    const buttonText = button?.querySelector("span");
 
-        <!-- Spam protection -->
-        <input type="text" name="_honey" style="display:none">
+    // Create feedback message if it doesn't already exist
+    let feedback = document.getElementById("sc-form-feedback");
 
-        <!-- Email subject -->
-        <input
-            type="hidden"
-            name="_subject"
-            value="New message from NJCC website"
-        >
+    if (!feedback) {
+        feedback = document.createElement("p");
+        feedback.id = "sc-form-feedback";
+        feedback.className = "sc-form-feedback";
+        feedback.setAttribute("role", "status");
+        feedback.setAttribute("aria-live", "polite");
+        form.appendChild(feedback);
+    }
 
-        <div class="sc-form-row">
+    const showMessage = (message, type) => {
+        feedback.textContent = message;
+        feedback.className = `sc-form-feedback show ${type}`;
+    };
 
-            <div class="sc-field">
-                <label for="sc-name">Your name *</label>
-                <input
-                    id="sc-name"
-                    name="name"
-                    type="text"
-                    autocomplete="name"
-                    placeholder="e.g. Sarah"
-                    minlength="2"
-                    maxlength="90"
-                    required
-                >
-            </div>
+    form.addEventListener("submit", (event) => {
+        // Allow the browser to validate required fields
+        if (!form.checkValidity()) {
+            event.preventDefault();
+            form.reportValidity();
 
-            <div class="sc-field">
-                <label for="sc-email">Email address *</label>
-                <input
-                    id="sc-email"
-                    name="email"
-                    type="email"
-                    autocomplete="email"
-                    placeholder="you@example.com"
-                    maxlength="150"
-                    required
-                >
-            </div>
+            showMessage(
+                "Please check all required fields and enter a valid email.",
+                "error"
+            );
 
-        </div>
+            return;
+        }
 
-        <div class="sc-field">
-            <label for="sc-topic">
-                What would you like to contact us about?
-            </label>
+        // FormSubmit honeypot protection
+        const honeypot = form.elements["_honey"];
 
-            <select id="sc-topic" name="topic">
-                <option value="General inquiry">General inquiry</option>
-                <option value="Prayer request">Prayer request</option>
-                <option value="Plan a visit">Plan a visit</option>
-                <option value="Church services">Church services</option>
-                <option value="Community support">Community support</option>
-                <option value="Other">Other</option>
-            </select>
-        </div>
+        if (honeypot && honeypot.value.trim() !== "") {
+            event.preventDefault();
+            showMessage("Unable to process this submission.", "error");
+            return;
+        }
 
-        <div class="sc-field">
-            <label for="sc-message">Your message *</label>
+        // Let the normal HTML form submit to FormSubmit
+        if (button) {
+            button.disabled = true;
+            if (buttonText) buttonText.textContent = "Sending...";
+        }
 
-            <textarea
-                id="sc-message"
-                name="message"
-                rows="6"
-                minlength="10"
-                maxlength="4000"
-                placeholder="Write your message or prayer request here…"
-                required
-            ></textarea>
-
-            <small class="sc-field-note">
-                Please write at least 10 characters.
-            </small>
-        </div>
-
-        <label class="sc-consent">
-            <input
-                type="checkbox"
-                name="consent"
-                value="yes"
-                required
-            >
-
-            <span>
-                I understand NJCC will use my details to respond to this message.
-            </span>
-        </label>
-
-        <button
-            class="sc-btn sc-btn-gold sc-submit"
-            type="submit"
-        >
-            <span>Send message</span>
-            <i class="fa-solid fa-paper-plane"></i>
-        </button>
-
-        <p class="sc-form-note">
-            <i class="fa-solid fa-lock"></i>
-            Your message is intended for the church team.
-            Please avoid sharing sensitive account or financial information.
-        </p>
-
-    </form>
-</div>
+        showMessage("Sending your message. Please wait...", "success");
+    });
+});
