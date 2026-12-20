@@ -1,10 +1,119 @@
-(()=>{const form=document.querySelector('form[name="njcc-contact"]');const feedback=document.getElementById('sc-form-feedback');if(!form||!feedback)return;
-const show=(msg,type)=>{feedback.textContent=msg;feedback.className='sc-form-feedback show '+type;};
-form.addEventListener('submit',async ev=>{ev.preventDefault();feedback.className='sc-form-feedback';
-if(!form.checkValidity()){form.reportValidity();show('Please check each required field. Use a valid email and write at least 10 characters in your message.','error');return;}
-if(form.elements['bot-field']?.value){show('Unable to process this submission.','error');return;}
-const button=form.querySelector('button[type="submit"]'),text=button.querySelector('span'),old=text.textContent;button.disabled=true;text.textContent='Sending…';
-try{const payload=new URLSearchParams(new FormData(form));const response=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:payload.toString()});
-if(!response.ok)throw new Error('Submission failed');show('Thank you for contacting NJCC. Your message has been submitted. Our team will respond as soon as possible.','success');form.reset();}
-catch(err){show('Your message could not be sent right now. Please try again or contact us by email or WhatsApp.','error');}
-finally{button.disabled=false;text.textContent=old;}});})();
+
+<div class="sc-form-panel" id="message-form">
+
+    <div class="sc-form-head">
+        <span class="sc-kicker">SEND A MESSAGE</span>
+        <h2>How can we <em>serve you?</em></h2>
+        <p>Complete the form below. Fields marked * are required.</p>
+    </div>
+
+    <form
+        class="sc-form"
+        name="njcc-contact-formsubmit"
+        method="POST"
+        action="https://formsubmit.co/bentumugabe9@gmail.com"
+    >
+
+        <!-- Spam protection -->
+        <input type="text" name="_honey" style="display:none">
+
+        <!-- Email subject -->
+        <input
+            type="hidden"
+            name="_subject"
+            value="New message from NJCC website"
+        >
+
+        <div class="sc-form-row">
+
+            <div class="sc-field">
+                <label for="sc-name">Your name *</label>
+                <input
+                    id="sc-name"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    placeholder="e.g. Sarah"
+                    minlength="2"
+                    maxlength="90"
+                    required
+                >
+            </div>
+
+            <div class="sc-field">
+                <label for="sc-email">Email address *</label>
+                <input
+                    id="sc-email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="you@example.com"
+                    maxlength="150"
+                    required
+                >
+            </div>
+
+        </div>
+
+        <div class="sc-field">
+            <label for="sc-topic">
+                What would you like to contact us about?
+            </label>
+
+            <select id="sc-topic" name="topic">
+                <option value="General inquiry">General inquiry</option>
+                <option value="Prayer request">Prayer request</option>
+                <option value="Plan a visit">Plan a visit</option>
+                <option value="Church services">Church services</option>
+                <option value="Community support">Community support</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <div class="sc-field">
+            <label for="sc-message">Your message *</label>
+
+            <textarea
+                id="sc-message"
+                name="message"
+                rows="6"
+                minlength="10"
+                maxlength="4000"
+                placeholder="Write your message or prayer request here…"
+                required
+            ></textarea>
+
+            <small class="sc-field-note">
+                Please write at least 10 characters.
+            </small>
+        </div>
+
+        <label class="sc-consent">
+            <input
+                type="checkbox"
+                name="consent"
+                value="yes"
+                required
+            >
+
+            <span>
+                I understand NJCC will use my details to respond to this message.
+            </span>
+        </label>
+
+        <button
+            class="sc-btn sc-btn-gold sc-submit"
+            type="submit"
+        >
+            <span>Send message</span>
+            <i class="fa-solid fa-paper-plane"></i>
+        </button>
+
+        <p class="sc-form-note">
+            <i class="fa-solid fa-lock"></i>
+            Your message is intended for the church team.
+            Please avoid sharing sensitive account or financial information.
+        </p>
+
+    </form>
+</div>
