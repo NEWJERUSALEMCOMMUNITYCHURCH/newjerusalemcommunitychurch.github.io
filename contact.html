@@ -28,14 +28,98 @@
 <a class="sc-contact-card" href="https://wa.me/256754852414" target="_blank" rel="noopener noreferrer"><span class="sc-contact-icon sc-whatsapp"><i class="fa-brands fa-whatsapp"></i></span><div><small>QUICK CONNECTION</small><h3>Chat with us on WhatsApp</h3><p>Send a message directly.</p><b>Start a chat <i class="fa-solid fa-arrow-up-right-from-square"></i></b></div></a></div>
 <div class="sc-contact-hours"><div class="sc-hours-icon"><i class="fa-regular fa-clock"></i></div><div><span class="sc-kicker">REGULAR SERVICE HOURS</span><h3>Sunday worship</h3><p>9:00 AM – 1:30 PM EAT</p><h3>Wednesday Bible Study</h3><p>5:00 PM – 6:30 PM EAT</p><small>See the <a href="services.html">full weekly schedule</a>.</small></div></div></div>
 <div class="sc-form-panel" id="message-form"><div class="sc-form-head"><span class="sc-kicker">SEND A MESSAGE</span><h2>How can we <em>serve you?</em></h2><p>Complete the form below. Fields marked * are required.</p></div>
-<form class="sc-form" name="njcc-contact-formsubmit" method="POST" action="https://formsubmit.co/sendbentum@gmail.com">
-<input type="hidden" name="_next" value="https://newjerusalemcommunitychurch.github.io/success.html">
-<input type="hidden" name="_honey" style="display:none">
-<div class="sc-form-row"><div class="sc-field"><label for="sc-name">Your name *</label><input id="sc-name" name="name" type="text" autocomplete="name" placeholder="e.g. Sarah" minlength="2" maxlength="90" required></div><div class="sc-field"><label for="sc-email">Email address *</label><input id="sc-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="150" required></div></div>
-<div class="sc-field"><label for="sc-topic">What would you like to contact us about?</label><select id="sc-topic" name="subject"><option value="General inquiry">General inquiry</option><option value="Prayer request">Prayer request</option><option value="Plan a visit">Plan a visit</option><option value="Church services">Church services</option><option value="Community support">Community support</option><option value="Other">Other</option></select></div>
-<div class="sc-field"><label for="sc-message">Your message *</label><textarea id="sc-message" name="message" rows="6" minlength="10" maxlength="4000" placeholder="Write your message or prayer request here…" required></textarea><small class="sc-field-note">Please write at least 10 characters.</small></div>
-<label class="sc-consent"><input type="checkbox" name="consent" value="yes" required><span>I understand NJCC will use my details to respond to this message.</span></label>
-<button class="sc-btn sc-btn-gold sc-submit" type="submit"><span>Send message</span><i class="fa-solid fa-paper-plane"></i></button><div class="sc-form-feedback" id="sc-form-feedback" role="status" aria-live="polite"></div><p class="sc-form-note"><i class="fa-solid fa-lock"></i> Your message is intended for the church team. Please avoid sharing sensitive account or financial information.</p></form>
+
+<form class="sc-form"
+      name="njcc-contact-formsubmit"
+      method="POST"
+      action="https://api.web3forms.com/submit">
+
+    <!-- Web3Forms configuration -->
+    <input type="hidden" name="access_key" value="3d1372d8-481c-44ad-8120-5cb29df07d2b">
+    <input type="hidden" name="subject" value="New Contact Message - NJCC Website">
+    <input type="hidden" name="from_name" value="New Jerusalem Community Church">
+
+    <!-- Spam protection -->
+    <input type="checkbox" name="botcheck" style="display:none;">
+
+    <div class="sc-form-row">
+        <div class="sc-field">
+            <label for="sc-name">Your name *</label>
+            <input
+                id="sc-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                placeholder="e.g. Sarah"
+                minlength="2"
+                maxlength="90"
+                required>
+        </div>
+
+        <div class="sc-field">
+            <label for="sc-email">Email address *</label>
+            <input
+                id="sc-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                maxlength="150"
+                required>
+        </div>
+    </div>
+
+    <div class="sc-field">
+        <label for="sc-topic">What would you like to contact us about?</label>
+        <select id="sc-topic" name="topic">
+            <option value="General inquiry">General inquiry</option>
+            <option value="Prayer request">Prayer request</option>
+            <option value="Plan a visit">Plan a visit</option>
+            <option value="Church services">Church services</option>
+            <option value="Community support">Community support</option>
+            <option value="Other">Other</option>
+        </select>
+    </div>
+
+    <div class="sc-field">
+        <label for="sc-message">Your message *</label>
+        <textarea
+            id="sc-message"
+            name="message"
+            rows="6"
+            minlength="10"
+            maxlength="4000"
+            placeholder="Write your message or prayer request here…"
+            required></textarea>
+        <small class="sc-field-note">
+            Please write at least 10 characters.
+        </small>
+    </div>
+
+    <label class="sc-consent">
+        <input type="checkbox" name="consent" value="yes" required>
+        <span>I understand NJCC will use my details to respond to this message.</span>
+    </label>
+
+    <button class="sc-btn sc-btn-gold sc-submit" type="submit">
+        <span>Send message</span>
+        <i class="fa-solid fa-paper-plane"></i>
+    </button>
+
+    <div
+        class="sc-form-feedback"
+        id="sc-form-feedback"
+        role="status"
+        aria-live="polite">
+    </div>
+
+    <p class="sc-form-note">
+        <i class="fa-solid fa-lock"></i>
+        Your message is intended for the church team. Please avoid sharing
+        sensitive account or financial information.
+    </p>
+
+</form>  
 </div></section>
 <section class="sc-contact-bottom"><div><span class="sc-kicker">NEED A QUICK RESPONSE?</span><h2>We’re just a message <em>away.</em></h2><p>Connect with NJCC through WhatsApp or join us at our next gathering.</p></div><a class="sc-btn sc-btn-dark" href="https://wa.me/256754852414" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a></section>
 </main>
