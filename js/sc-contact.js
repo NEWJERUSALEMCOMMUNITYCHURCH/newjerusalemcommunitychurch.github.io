@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
     const form = document.querySelector(
         'form[name="njcc-contact-formsubmit"]'
@@ -8,28 +7,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const button = form.querySelector('button[type="submit"]');
     const buttonText = button?.querySelector("span");
+    const feedback = document.getElementById("sc-form-feedback");
 
-    // Create feedback message if it doesn't already exist
-    let feedback = document.getElementById("sc-form-feedback");
+    let isSending = false;
 
-    if (!feedback) {
-        feedback = document.createElement("p");
-        feedback.id = "sc-form-feedback";
-        feedback.className = "sc-form-feedback";
-        feedback.setAttribute("role", "status");
-        feedback.setAttribute("aria-live", "polite");
-        form.appendChild(feedback);
-    }
-
-    const showMessage = (message, type) => {
+    const showMessage = (message, type = "") => {
         feedback.textContent = message;
         feedback.className = `sc-form-feedback show ${type}`;
     };
 
-    form.addEventListener("submit", (event) => {
-        // Allow the browser to validate required fields
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        if (isSending) return;
+
         if (!form.checkValidity()) {
-            event.preventDefault();
             form.reportValidity();
 
             showMessage(
@@ -40,21 +32,80 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        // FormSubmit honeypot protection
-        const honeypot = form.elements["_honey"];
+        // Check the hidden spam-protection field
+        const honeypot = form.elements["botcheck"];
 
-        if (honeypot && honeypot.value.trim() !== "") {
-            event.preventDefault();
-            showMessage("Unable to process this submission.", "error");
+        if (honeypot && honeypot.checked) {
+            showMessage(
+                "Unable to process this submission.",
+                "error"
+            );
             return;
         }
 
-        // Let the normal HTML form submit to FormSubmit
+        isSending = true;
+
+        const originalText = buttonText
+            ? buttonText.textContent
+            : "Send message";
+
         if (button) {
             button.disabled = true;
-            if (buttonText) buttonText.textContent = "Sending...";
         }
 
-        showMessage("Sending your message. Please wait...", "success");
+        if (buttonText) {
+            buttonText.textContent = "Sending...";
+        }
+
+        showMessage("Sending your message. Please wait...");
+
+        try {
+            const formData = new FormData(form);
+
+            const response = await fetch(
+                "https://api.web3forms.com/submit",
+                {
+                    method: "POST",
+                    body: formData,
+                    headers: {
+                        Accept: "application/json"
+                    }
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.message || "Your message could not be sent."
+                );
+            }
+
+            showMessage(
+                "Thank you for contacting NJCC! Your message has been sent successfully. Our church team will respond as soon as possible.",
+                "success"
+            );
+
+            form.reset();
+
+        } catch (error) {
+            console.error("NJCC contact form error:", error);
+
+            showMessage(
+                "Sorry, your message could not be sent right now. Please try again or contact us through WhatsApp.",
+                "error"
+            );
+
+        } finally {
+            isSending = false;
+
+            if (button) {
+                button.disabled = false;
+            }
+
+            if (buttonText) {
+                buttonText.textContent = originalText;
+            }
+        }
     });
 });
